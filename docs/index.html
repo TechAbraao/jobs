@@ -131,12 +131,12 @@
           </tr>
 
           <tr>
-            <td><code>--remote</code></td>
-            <td><code>-r</code></td>
-            <td>bool</td>
+            <td><code>--work-model</code></td>
+            <td><code>-wm</code></td>
+            <td>str</td>
             <td>N/A</td>
             <td>
-              Aplicar filtro para vagas remotas.
+              Filtra por modelo de trabalho: <code>remote</code>, <code>hybrid</code> ou <code>on-site</code>.
             </td>
           </tr>
 
@@ -293,25 +293,26 @@
       <h2>5. Vagas remotas</h2>
 
       <p>
-        Para listar somente vagas que permitem trabalho remoto, utilize a opção
-        <code>--remote</code> (ou sua forma abreviada <code>-r</code>).
+        Para filtrar vagas pelo modelo de trabalho, utilize a opção
+        <code>--work-model</code> com <code>remote</code>, <code>hybrid</code> ou
+        <code>on-site</code> (ou sua forma abreviada <code>-wm</code>).
       </p>
 
       <h3>5.1. Todas as vagas remotas</h3>
 
-      <pre><code>jobs-cli search --remote</code></pre>
+      <pre><code>jobs-cli search --work-model remote</code></pre>
 
       <p>Forma abreviada:</p>
 
-      <pre><code>jobs-cli search -r</code></pre>
+      <pre><code>jobs-cli search -wm remote</code></pre>
 
       <h3>5.2. Vagas remotas efetivas de Python</h3>
 
-      <pre><code>jobs-cli search --remote --keyword="Python" --type="Efetivo" --limit=15</code></pre>
+      <pre><code>jobs-cli search --work-model remote --keyword="Python" --type="Efetivo" --limit=15</code></pre>
 
       <p>Forma abreviada:</p>
 
-      <pre><code>jobs-cli search -r -k "Python" -t "Efetivo" -l 15</code></pre>
+      <pre><code>jobs-cli search -wm remote -k "Python" -t "Efetivo" -l 15</code></pre>
 
       <h2>6. Combinando filtros</h2>
 
@@ -411,6 +412,14 @@
             <td>str</td>
             <td>N/A</td>
             <td>Filtra vagas por cidade.</td>
+          </tr>
+
+          <tr>
+            <td><code>--work-model</code></td>
+            <td><code>-wm</code></td>
+            <td>str</td>
+            <td>N/A</td>
+            <td>Filtra por modelo de trabalho: <code>remote</code>, <code>hybrid</code> ou <code>on-site</code>.</td>
           </tr>
 
 

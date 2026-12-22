@@ -17,7 +17,7 @@ class GupyAPI:
                     keyword: Optional[str] = None,
                     state: Optional[str] = None,
                     enterprise: Optional[str] = None,
-                    model_work: Optional[bool]= None
+                    model_work: Optional[str] = None
                 ):
         
         params = {"limit": limit}   
@@ -33,7 +33,7 @@ class GupyAPI:
         if enterprise:
             params["careerPageName"] = enterprise
         if model_work:
-            params["isRemoteWork"] = model_work
+            params["workplaceType"] = model_work
 
         try:
             response = httpx.get(
@@ -68,7 +68,7 @@ class GupyAPI:
             keyword: str,
             state: str,
             enterprise: str,
-            model_work: bool
+            model_work: Optional[str] = None
         ):
         filters = {"limit": limit, "type": type_employee}
         

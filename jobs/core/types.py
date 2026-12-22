@@ -13,3 +13,8 @@ TYPE_MAP = {
     JobType.estagiario: "vacancy_type_internship",
     JobType.jovem_aprendiz: "vacancy_type_apprentice",
 }
+
+class WorkPlaceType(str, Enum):
+    REMOTE = "remote"
+    HYBRID = "hybrid"
+    ON_SITE = "on-site"

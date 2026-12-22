@@ -42,6 +42,7 @@ jobs-cli search [OPTIONS]
 | `--state` | `-s` | `str` | `None` | Filtra vagas por estado. |
 | `--output` | `-o` | `str` | `None` | Nome do arquivo `.txt` para salvar os resultados (salvo em `jobs/data/archives`). |
 | `--enterprise` | `-e` | `str` | `None` | Filtra vagas por empresa. |
+| `--work-model` | `-wm` | `str` | `None` | Filtra por modelo de trabalho: `remote`, `hybrid` ou `on-site`. |
 - Busca padrão
 
 ```bash
@@ -138,6 +139,21 @@ $ jobs-cli search -e "Safra" -l 15
 └─────────┴─────────────────────────────────────────────────────────────────────────────────────────────┴────────────────┴──────────────┴────────────┴────────────────────────┘
 ```
 
+- Busca por vagas remotas
+```bash
+$ jobs-cli search --work-model remote
+```
+
+- Busca por vagas remotas combinando outros filtros
+```bash
+$ jobs-cli search --work-model remote --keyword="Python" --type="Efetivo" --limit=15
+```
+
+Forma abreviada:
+```bash
+$ jobs-cli search -wm remote -k "Python" -t "Efetivo" -l 15
+```
+
 #### 1.3.2. Comando `match`
 - Busca vagas de emprego na plataforma Gupy utilizando os filtros disponíveis e calcula a porcentagem de compatibilidade de cada vaga com as palavras-chave definidas pelo usuário no arquivo `KEYWORDS.md`.
 
@@ -170,6 +186,7 @@ Bash Script
 | `--keyword` | `-k` | `str` | `None` | Palavra-chave para buscar no título e na descrição das vagas. |
 | `--state` | `-s` | `str` | `None` | Filtra vagas por estado. |
 | `--enterprise` | `-e` | `str` | `None` | Filtra vagas por empresa. |
+| `--work-model` | `-wm` | `str` | `None` | Filtra por modelo de trabalho: `remote`, `hybrid` ou `on-site`. |
 
 - Busca vagas em São Paulo pela palavra-chave `Java` com cálculo de compatibilidade.
 
@@ -329,6 +346,7 @@ $ jobs-cli match --help
 │ --enterprise  -e      <str>          Filtra vagas por empresa.                                                                                                                                                                             │
 │ --state       -s      <str>          Filtra vagas por estado.                                                                                                                                                                              │
 │ --city        -c      <str>          Filtra vagas por cidade.                                                                                                                                                                              │
+│ --work-model  -wm     [remote|hybrid|on-site]  Filtra pelo modelo de trabalho.                                                                                                                                                            │
 │ --help                               Show this message and exit.                                                                                                                                                                           │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ```

@@ -1,6 +1,7 @@
 from jobs.core.columns import HISTORY_COLUMNS, SEARCH_COLUMNS, MATCH_COLUMNS, OUTPUT_COLUMNS
 from jobs.core.history import create_tables, save_history, all_commands
-from jobs.core.types import JobType, TYPE_MAP, KeywordsType
+from jobs.core.types import JobType, TYPE_MAP, KeywordsType, WorkPlaceType
+from jobs.core.validators import work_model_validator
 from jobs.core.validators import safe_value
 from jobs.core.history import create_tables
 from jobs.core.parser import load_keywords, save_to_txt
@@ -57,6 +58,7 @@ def match(
     enterprise: str = typer.Option(None, "--enterprise", "-e", help="Filtra vagas por empresa."),
     state: str = typer.Option(None, "--state", "-s", help="Filtra vagas por estado."),
     city: str = typer.Option(None, "--city", "-c", help="Filtra vagas por cidade."),
+    work_model: WorkPlaceType | None = typer.Option(None, "--work-model", "-wm", help="Filtra pelo modelo de trabalho.")
 ):
     path = Path(file.value)
     keywords = load_keywords(path)
@@ -72,6 +74,8 @@ def match(
         filters["city"] = city
     if state:
         filters["state"] = state    
+    if work_model:
+        filters["model_work"] = work_model.value
     
     with console.status("[bold green]Buscando vagas[/bold green]\n", spinner="dots"):
         data = _search_jobs(api, **filters)
@@ -125,7 +129,7 @@ def search(
     type: JobType = typer.Option(JobType.efetivo, "--type", "-t", help="Tipo de vaga a ser filtrada."),
     output: str = typer.Option(None, "--output", "-o", help="Nome do arquivo .txt para salvar os resultados (salvo em jobs/data/archives)."),
     enterprise: str = typer.Option(None, "--enterprise", "-e", help="Filtra vagas por empresa."),
-    model_work: bool = typer.Option(None, "--remote", "-r", help="Aplicar filtro para vagas remotas.")
+    work_model: WorkPlaceType | None = typer.Option(None, "--work-model", "-wm", help="Filtra pelo modelo de trabalho.")
 ):
     api = GupyAPI()
     type_employee = TYPE_MAP[type]
@@ -136,7 +140,7 @@ def search(
         city=city, keyword=keyword, 
         state=state, 
         enterprise=enterprise, 
-        model_work=(True if model_work else False)
+        model_work=work_model.value if work_model else None
     )
         
     with console.status("[bold green]Buscando vagas[/bold green]\n", spinner="dots"):
@@ -156,9 +160,9 @@ def search(
         else:
             format_date = "N/A"
 
-        is_remote_work = job.get("isRemoteWork")
-        remote_work = ("Remoto" if is_remote_work == True else "Presencial")
-
+        is_remote_work = job.get("workplaceType")
+        remote_work = None
+        remote_work = work_model_validator(input=is_remote_work)
         table.add_row(
             job["careerPageName"],
             job["name"],

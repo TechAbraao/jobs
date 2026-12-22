@@ -1,6 +1,7 @@
 from jobs.core.columns import HISTORY_COLUMNS, SEARCH_COLUMNS, MATCH_COLUMNS, OUTPUT_COLUMNS
 from jobs.core.history import create_tables, save_history, all_commands
 from jobs.core.types import JobType, TYPE_MAP, KeywordsType, WorkPlaceType
+from jobs.core.validators import work_model_validator
 from jobs.core.validators import safe_value
 from jobs.core.history import create_tables
 from jobs.core.parser import load_keywords, save_to_txt
@@ -161,18 +162,7 @@ def search(
 
         is_remote_work = job.get("workplaceType")
         remote_work = None
-        print("Traablho Remoto:",  is_remote_work)
-
-        match is_remote_work:
-            case WorkPlaceType.HYBRID:
-                remote_work = "Híbrido"
-            case WorkPlaceType.ON_SITE:
-                remote_work = "Presencial"
-            case WorkPlaceType.REMOTE:
-                remote_work = "Home Office"
-            case _:
-                remote_work = "NULL"
-
+        remote_work = work_model_validator(input=is_remote_work)
         table.add_row(
             job["careerPageName"],
             job["name"],

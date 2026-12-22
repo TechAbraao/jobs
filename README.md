@@ -42,6 +42,7 @@ jobs-cli search [OPTIONS]
 | `--state` | `-s` | `str` | `None` | Filtra vagas por estado. |
 | `--output` | `-o` | `str` | `None` | Nome do arquivo `.txt` para salvar os resultados (salvo em `jobs/data/archives`). |
 | `--enterprise` | `-e` | `str` | `None` | Filtra vagas por empresa. |
+| `--remote` | `-r` | `bool` | `None` | Filtra vagas que permitem trabalho remoto. |
 - Busca padrão
 
 ```bash
@@ -136,6 +137,21 @@ $ jobs-cli search -e "Safra" -l 15
 │ Safra   │ Executivo de Contas Safrapay - RJ (Capital e Niterói)                                       │                │              │ Abrir Vaga │ 2026-06-23 às 18:10:06 │
 │ Safra   │ Executivo de Contas Safrapay - MG (Belo Horizonte, Juiz de Fora e Uberlândia)               │                │              │ Abrir Vaga │ 2026-06-23 às 18:04:28 │
 └─────────┴─────────────────────────────────────────────────────────────────────────────────────────────┴────────────────┴──────────────┴────────────┴────────────────────────┘
+```
+
+- Busca por vagas remotas
+```bash
+$ jobs-cli search --remote
+```
+
+- Busca por vagas remotas combinando outros filtros
+```bash
+$ jobs-cli search --remote --keyword="Python" --type="Efetivo" --limit=15
+```
+
+Forma abreviada:
+```bash
+$ jobs-cli search -r -k "Python" -t "Efetivo" -l 15
 ```
 
 #### 1.3.2. Comando `match`

@@ -133,8 +133,8 @@
           <tr>
             <td><code>--remote</code></td>
             <td><code>-r</code></td>
+            <td>bool</td>
             <td>N/A</td>
-            <td>True</td>
             <td>
               Aplicar filtro para vagas remotas.
             </td>
@@ -290,9 +290,32 @@
 
       <pre><code>jobs-cli search -k "Desenvolvedor Python"</code></pre>
 
-      <h2>5. Combinando filtros</h2>
+      <h2>5. Vagas remotas</h2>
 
-      <h3>5.1. Estágio em tecnologia no Rio de Janeiro</h3>
+      <p>
+        Para listar somente vagas que permitem trabalho remoto, utilize a opção
+        <code>--remote</code> (ou sua forma abreviada <code>-r</code>).
+      </p>
+
+      <h3>5.1. Todas as vagas remotas</h3>
+
+      <pre><code>jobs-cli search --remote</code></pre>
+
+      <p>Forma abreviada:</p>
+
+      <pre><code>jobs-cli search -r</code></pre>
+
+      <h3>5.2. Vagas remotas efetivas de Python</h3>
+
+      <pre><code>jobs-cli search --remote --keyword="Python" --type="Efetivo" --limit=15</code></pre>
+
+      <p>Forma abreviada:</p>
+
+      <pre><code>jobs-cli search -r -k "Python" -t "Efetivo" -l 15</code></pre>
+
+      <h2>6. Combinando filtros</h2>
+
+      <h3>6.1. Estágio em tecnologia no Rio de Janeiro</h3>
 
       <pre><code>jobs-cli search --city="Rio de Janeiro" --type="Estágio" --keyword="Tecnologia"</code></pre>
 
@@ -300,7 +323,7 @@
 
       <pre><code>jobs-cli search -c "Rio de Janeiro" -t "Estágio" -k "Tecnologia"</code></pre>
 
-      <h3>5.2. Vagas de dados efetivas em Belo Horizonte</h3>
+      <h3>6.2. Vagas de dados efetivas em Belo Horizonte</h3>
 
       <pre><code>jobs-cli search --city="Belo Horizonte" --keyword="Dados" --type="Efetivo" --limit=15</code></pre>
 
@@ -308,9 +331,9 @@
 
       <pre><code>jobs-cli search -c "Belo Horizonte" -k "Dados" -t "Efetivo" -l 15</code></pre>
 
-      <h2>6. Salvando as ocorrências em um arquivo .txt</h2>
+      <h2>7. Salvando as ocorrências em um arquivo .txt</h2>
 
-      <h3>6.1. Salvando ocorrências de vagas na cidade de São Paulo com a palavra-chave Python</h3>
+      <h3>7.1. Salvando ocorrências de vagas na cidade de São Paulo com a palavra-chave Python</h3>
 
       <pre><code>jobs-cli search -c "São Paulo" -k "Python" -o Vagas.txt</code></pre>
 
